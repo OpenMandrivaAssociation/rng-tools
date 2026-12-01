@@ -2,19 +2,16 @@
 
 Summary:	Random number generator related utilities
 Name:		rng-tools
-Version:	6.16
-Release:	3
+Version:	6.17
+Release:	1
 Group:		System/Kernel and hardware
 License:	GPLv2
 Url:		https://github.com/nhorman/rng-tools
 Source0:	https://github.com/nhorman/rng-tools/archive/%{name}-%{version}.tar.gz
 Source2:	rngd.sysconfig
 Source3:	90-hwrng.rules
-Patch0:		rng-tools-jitterentropy-3.4.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	pkgconfig(libsystemd)
 BuildRequires:	systemd-rpm-macros
@@ -22,7 +19,6 @@ BuildRequires:	pkgconfig(libssl)
 BuildRequires:	pkgconfig(libcap)
 BuildRequires:	jitterentropy-library-devel
 %rename rng-utils
-%systemd_requires
 
 %description
 Hardware random number generation tools.
@@ -62,15 +58,6 @@ enable rngd.service
 EOF
 
 chmod -R a-s %{buildroot}
-
-%post
-%systemd_post rngd.service
-
-%preun
-%systemd_preun rngd.service
-
-%postun
-%systemd_postun_with_restart rngd.service
 
 %files
 %{_sysconfdir}/sysconfig/rngd
